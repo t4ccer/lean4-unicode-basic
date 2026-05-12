@@ -24,8 +24,7 @@ target UnicodeCLib pkg : FilePath := do
   let name := nameToStaticLib "unicodeclib"
   buildStaticLib (pkg.sharedLibDir / name) oFiles
 
--- temporary fix for Windows
-meta if System.Platform.isWindows then
+-- temporary fix
 extern_lib libunicodeclib := UnicodeCLib.fetch
 
 @[default_target]
